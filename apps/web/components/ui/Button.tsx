@@ -54,3 +54,22 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 )
 
 Button.displayName = 'Button'
+
+export const IconButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
+  ({ className, children, ...props }, ref) => (
+    <button
+      ref={ref}
+      className={cn(
+        'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)]',
+        'bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors',
+        'hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]',
+        'focus:outline-none focus:shadow-brand',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
+  ),
+)
+IconButton.displayName = 'IconButton'

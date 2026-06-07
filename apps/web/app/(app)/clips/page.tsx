@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { requireOrganization } from '@/lib/session'
 import { getClipsForOrg } from '@/lib/data'
 import { Card, Badge } from '@/components/ui'
@@ -30,7 +31,8 @@ export default async function ClipsPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {clips.map((clip) => (
-            <Card key={clip.id} padding="none" hover className="overflow-hidden">
+            <Link key={clip.id} href={`/clips/${clip.id}`}>
+            <Card padding="none" hover className="overflow-hidden">
               <div className="aspect-[9/16] bg-[var(--bg-tertiary)]">
                 {clip.thumbnailUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -56,6 +58,7 @@ export default async function ClipsPage() {
                 </div>
               </div>
             </Card>
+            </Link>
           ))}
         </div>
       )}

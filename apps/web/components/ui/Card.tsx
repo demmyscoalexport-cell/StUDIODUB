@@ -5,6 +5,7 @@ export interface CardProps {
   className?: string
   padding?: 'none' | 'sm' | 'md' | 'lg'
   hover?: boolean
+  gradient?: boolean
 }
 
 const paddingMap = {
@@ -14,7 +15,15 @@ const paddingMap = {
   lg: 'p-8',
 }
 
-export function Card({ children, className, padding = 'md', hover }: CardProps) {
+export function Card({ children, className, padding = 'md', hover, gradient }: CardProps) {
+  if (gradient) {
+    return (
+      <div className={cn('gradient-border rounded-xl', paddingMap[padding], className)}>
+        {children}
+      </div>
+    )
+  }
+
   return (
     <div
       className={cn(

@@ -1,4 +1,4 @@
-import { createJobSchema } from '@studiodub/shared'
+import { createJobSchema, estimateMinutesCost } from '@studiodub/shared'
 import { prisma } from '@studiodub/database'
 import { requireApiOrganization, json, error } from '@/lib/api'
 import { safeDb } from '@/lib/db'
@@ -40,6 +40,18 @@ export async function POST(request: Request) {
   }
 
   const data = parsed.data
+  const org = session!.organization!
+
+  const minutesCost = estimateMinutesCost(
+    data.duration ?? 600,
+    data.targetLanguages.length,
+    data.quality,
+    { voiceover: data.voiceover, generateClips: data.generateClips },
+  )
+
+  if (org.minutesUsed + minutesCost > org.minutesAllowance) {
+    return error('Insufficient minutes remaining on your plan', 402)
+  }
 
   const job = await safeDb(
     () =>
@@ -63,6 +75,8 @@ export async function POST(request: Request) {
           speakingPace: data.speakingPace,
           status: 'QUEUED',
           progress: 0,
+          minutesCost,
+          estimatedMinutes: Math.ceil(minutesCost * 0.6),
         },
       }),
     null,

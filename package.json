@@ -1,0 +1,27 @@
+{
+  "name": "studiodub",
+  "private": true,
+  "packageManager": "npm@10.9.7",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "db:generate": "npm run generate --workspace=@studiodub/database",
+    "db:push": "npm run push --workspace=@studiodub/database",
+    "db:seed": "npm run seed --workspace=@studiodub/database",
+    "db:studio": "npm run studio --workspace=@studiodub/database",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
