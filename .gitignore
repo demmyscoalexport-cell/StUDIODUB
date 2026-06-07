@@ -1,5 +1,8 @@
 node_modules
 .turbo
+.vite
+design-preview/node_modules
+design-preview/dist
 dist
 .next
 .env
